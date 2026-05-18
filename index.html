@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Full-Stack Developer & Designer Portfolio website. Built with clean, premium design principles and full mobile responsiveness.">
+    <meta name="keywords" content="Software Engineer, Full Stack Developer, Web Designer, Portfolio, React, JavaScript">
+    <title>Professional Developer & Designer Portfolio</title>
+    
+    <!-- Premium Fonts: Outfit (Heading) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css?v=2.0.1">
+</head>
+<body>
+
+    <!-- Ambient Glowing Background Blobs -->
+    <div class="glow-bg-blob blob-1"></div>
+    <div class="glow-bg-blob blob-2"></div>
+    <div class="glow-bg-blob blob-3"></div>
+
+    <!-- Floating Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo" id="nav-logo">
+                <span class="logo-accent">&lt;</span>Dev<span class="logo-accent">.</span>Craft<span class="logo-accent">/&gt;</span>
+            </a>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <span class="bar bar-1"></span>
+                <span class="bar bar-2"></span>
+                <span class="bar bar-3"></span>
+            </button>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active" id="link-hero"><i class="fa-solid fa-house-chimney"></i> Hero</a></li>
+                    <li><a href="#about" class="nav-link" id="link-about"><i class="fa-solid fa-user-astronaut"></i> About</a></li>
+                    <li><a href="#skills" class="nav-link" id="link-skills"><i class="fa-solid fa-code"></i> Skills</a></li>
+                    <li><a href="#projects" class="nav-link" id="link-projects"><i class="fa-solid fa-cubes"></i> Projects</a></li>
+                    <li><a href="#experience" class="nav-link" id="link-experience"><i class="fa-solid fa-timeline"></i> Experience</a></li>
+                    <li><a href="#contact" class="nav-link" id="link-contact"><i class="fa-solid fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="hero-section section-padding scroll-reveal">
+            <div class="container hero-container">
+                <div class="hero-text-content">
+                    <div class="hero-badge"><span class="badge-dot"></span> Open to Projects & Roles</div>
+                    <h1 class="hero-title">
+                        Building Digital Products <br>
+                        With <span class="gradient-text text-glow">High Visual Polish</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Hello! I am Shubham Kumar, a software developer and designer who crafts high-performance web applications, dynamic database layers, and immersive, responsive UI/UX experiences.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn btn-primary" id="hero-btn-projects">
+                            <span>Explore Projects</span> <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-outline" id="hero-btn-contact">
+                            <span>Get in Touch</span> <i class="fa-solid fa-message"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual-content">
+                    <div class="visual-wrapper">
+                        <!-- Premium abstract developer mesh graphic -->
+                        <img src="assets/hero_graphic.png" alt="Futuristic interactive digital technology web illustration" class="hero-image" loading="eager">
+                        <div class="floating-badge badge-top-right">
+                            <i class="fa-brands fa-react react-pulse" style="color: #61dafb;"></i>
+                            <span>Developer Pro</span>
+                        </div>
+                        <div class="floating-badge badge-bottom-left">
+                            <i class="fa-solid fa-terminal" style="color: hsl(var(--primary));"></i>
+                            <span>Clean Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <a href="#about" aria-label="Scroll Down">
+                    <span class="mouse-icon">
+                        <span class="mouse-wheel"></span>
+                    </span>
+                    <span class="scroll-text">Scroll Down</span>
+                </a>
+            </div>
+        </section>
+
+
+        <!-- 2. ABOUT SECTION -->
+        <section id="about" class="about-section section-padding scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle"><i class="fa-solid fa-id-card"></i> Profile</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="section-underline"></div>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-card-left glass-card">
+                        <h3 class="about-card-title">My Professional Approach</h3>
+                        <p class="about-card-text">
+                            I am a software engineer driven by the intersection of performance, architecture, and visual aesthetics. I specialize in building robust frontend experiences, maintaining highly optimized backend systems, and establishing seamless developer-to-client workflows.
+                        </p>
+                        <p class="about-card-text" style="font-style: italic; border-left: 2px solid hsl(var(--primary)); padding-left: 16px; margin: 24px 0;">
+                            "I am a B.Tech CSBS student driven by the intersection of computational engineering and business workflows. I specialize in building clean web structures, analyzing complex data structures, and deploying high-polish interfaces."
+                        </p>
+                        
+                        <div class="personal-details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fa-solid fa-location-dot"></i> Location</span>
+                                <span class="detail-value">Kolkata, India</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fa-solid fa-briefcase"></i> Availability</span>
+                                <span class="detail-value">Open to Internships</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fa-solid fa-graduation-cap"></i> Specialization</span>
+                                <span class="detail-value">Full-Stack Development</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label"><i class="fa-solid fa-code-branch"></i> Git Presence</span>
+                                <span class="detail-value">shubhamkumarcsbs28</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-stats-right">
+                        <div class="stat-card glass-card">
+                            <span class="stat-num gradient-text">2nd</span>
+                            <span class="stat-name">Year B.Tech CSBS</span>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <span class="stat-num gradient-text">3+</span>
+                            <span class="stat-name">Completed Projects</span>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <span class="stat-num gradient-text">98%</span>
+                            <span class="stat-name">Visual Design Score</span>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <span class="stat-num gradient-text">100%</span>
+                            <span class="stat-name">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. SKILLS SECTION (Strictly per your Screenshots) -->
+        <section id="skills" class="skills-section section-padding scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle"><i class="fa-solid fa-brain"></i> Competence</span>
+                    <h2 class="section-title">My Skills</h2>
+                    <div class="section-underline"></div>
+                </div>
+                
+                <!-- Category Select Tabs -->
+                <div class="skills-tabs" id="skills-tabs">
+                    <button class="tab-btn active" data-category="development" id="tab-dev">
+                        <i class="fa-solid fa-terminal"></i> Development
+                    </button>
+                    <button class="tab-btn" data-category="design" id="tab-design">
+                        <i class="fa-solid fa-pen-nib"></i> Design
+                    </button>
+                    <button class="tab-btn" data-category="other" id="tab-other">
+                        <i class="fa-solid fa-puzzle-piece"></i> Other
+                    </button>
+                </div>
+                
+                <!-- Skills Panel Grid -->
+                <div class="skills-container" id="skills-container">
+                    
+                    <!-- Development Category (From Screenshots) -->
+                    <div class="skills-panel active" data-category="development">
+                        <div class="skills-grid">
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap dev-color"><i class="fa-brands fa-react"></i></div>
+                                <h3 class="skill-name">React & Web</h3>
+                                <p class="skill-desc">Frontend frameworks, modular component building, responsive web styling using modern HTML5 & CSS3.</p>
+                            </div>
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap dev-color"><i class="fa-solid fa-code"></i></div>
+                                <h3 class="skill-name">Java & C</h3>
+                                <p class="skill-desc">Strong procedural coding fundamentals, structured logic design, and robust object-oriented system architectures.</p>
+                            </div>
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap dev-color"><i class="fa-brands fa-python"></i></div>
+                                <h3 class="skill-name">Python & DSA</h3>
+                                <p class="skill-desc">Algorithmic analysis, standard NPTEL-certified problem-solving systems, and clean logical scripts.</p>
+                            </div>
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap dev-color"><i class="fa-brands fa-node-js"></i></div>
+                                <h3 class="skill-name">Node JS & MySQL</h3>
+                                <p class="skill-desc">Backend API pipelines, server routes, transaction logs, and optimized relational database queries.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Design Category (From Screenshots) -->
+                    <div class="skills-panel" data-category="design">
+                        <div class="skills-grid">
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap design-color"><i class="fa-solid fa-pen-fancy"></i></div>
+                                <h3 class="skill-name">Canva & Assets</h3>
+                                <p class="skill-desc">Visual layout creation, presentation designs, social branding elements, and client-facing brochures.</p>
+                            </div>
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap design-color"><i class="fa-solid fa-film"></i></div>
+                                <h3 class="skill-name">DaVinci Resolve</h3>
+                                <p class="skill-desc">Cinematic video creation, project media timing, timeline edits, and fluid marketing cuts.</p>
+                            </div>
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap design-color"><i class="fa-solid fa-code-compare"></i></div>
+                                <h3 class="skill-name">VS Code & Git</h3>
+                                <p class="skill-desc">Modern terminal workspaces, GitHub collaboration workflows, branching, and repository audits.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Other Category (From Screenshots) -->
+                    <div class="skills-panel" data-category="other">
+                        <div class="skills-grid">
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap other-color"><i class="fa-solid fa-puzzle-piece"></i></div>
+                                <h3 class="skill-name">DSA & OOPs</h3>
+                                <p class="skill-desc">Object-oriented core paradigms (inheritance, encapsulation), structure layouts, and complex data flows.</p>
+                            </div>
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap other-color"><i class="fa-solid fa-briefcase"></i></div>
+                                <h3 class="skill-name">Business Systems</h3>
+                                <p class="skill-desc">Integrating computer science architectures directly with corporate metrics and client strategic operations.</p>
+                            </div>
+                            <div class="skill-card glass-card">
+                                <div class="skill-icon-wrap other-color"><i class="fa-solid fa-lightbulb"></i></div>
+                                <h3 class="skill-name">Problem-Solving</h3>
+                                <p class="skill-desc">Advanced NPTEL logic layouts, algorithmic tracing, systematic testing, and clean data parsing.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. PROJECTS SECTION (MOST IMPORTANT - strictly as per Screenshots layout) -->
+        <section id="projects" class="projects-section section-padding scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle"><i class="fa-solid fa-briefcase"></i> Showcase</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <div class="section-underline"></div>
+                </div>
+                
+                <!-- Project Filter Controls -->
+                <div class="projects-filter" id="projects-filter">
+                    <button class="filter-btn active" data-filter="all" id="filter-all">All Projects</button>
+                    <button class="filter-btn" data-filter="development" id="filter-fs">Development</button>
+                    <button class="filter-btn" data-filter="design" id="filter-ui">Design</button>
+                </div>
+                
+                <!-- Projects Grid (Recommended Layout: 2-3 cards per row) -->
+                <div class="projects-grid" id="projects-grid">
+                    
+                    <!-- Card 1: Placeholder -->
+                    <article class="project-card glass-card scroll-trigger" data-type="development">
+                        <div class="project-image-wrap">
+                            <img src="assets/pennypilot_mockup.png" alt="Featured Web Project Mockup Illustration" class="project-img" loading="lazy">
+                            <div class="project-type-tag"><i class="fa-solid fa-code"></i> Project 1</div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-name">HirePath - Placement Tracker</h3>
+                            <p class="project-desc">
+                                A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.
+                            </p>
+                            
+                            <div class="tech-tag-list">
+                                <span class="tech-tag">React.js</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Tailwind</span>
+                            </div>
+                            
+                            <div class="project-links">
+                                <button class="btn btn-sm btn-primary demo-trigger" data-project="pennypilot" id="demo-pennypilot">
+                                    <i class="fa-solid fa-play"></i> Live Preview
+                                </button>
+                                <a href="#" class="btn btn-sm btn-outline" id="code-pennypilot">
+                                    <i class="fa-brands fa-github"></i> GitHub Code
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Placeholder -->
+                    <article class="project-card glass-card scroll-trigger" data-type="development">
+                        <div class="project-image-wrap">
+                            <!-- Custom CSS Lunch customized card visualization -->
+                            <div class="custom-card-visual custom-visual-canteen">
+                                <div class="canteen-mock-nav">
+                                    <span class="canteen-logo">Fuelbox.</span>
+                                    <span class="canteen-wallet"><i class="fa-solid fa-wallet"></i> $84.50</span>
+                                </div>
+                                <div class="canteen-mock-main">
+                                    <div class="canteen-mock-item">
+                                        <div class="item-circle salad-bg">🥗</div>
+                                        <span class="item-name">Greek Salmon Salad</span>
+                                        <div class="item-stars">★★★★★</div>
+                                    </div>
+                                    <div class="canteen-mock-summary">
+                                        <span class="canteen-badge">Subway-Style Meal Builder</span>
+                                        <div class="progress-bar-mock"><div class="progress-fill" style="width: 75%"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-type-tag"><i class="fa-solid fa-cube"></i> Project 2</div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-name">FuellBox - Smart Canteen</h3>
+                            <p class="project-desc">
+                                A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.
+                            </p>
+                            
+                            <div class="tech-tag-list">
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">CSS3</span>
+                                <span class="tech-tag">Express</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                            
+                            <div class="project-links">
+                                <button class="btn btn-sm btn-primary demo-trigger" data-project="fuelbox" id="demo-fuelbox">
+                                    <i class="fa-solid fa-play"></i> Live Preview
+                                </button>
+                                <a href="#" class="btn btn-sm btn-outline" id="code-fuelbox">
+                                    <i class="fa-brands fa-github"></i> GitHub Code
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Placeholder -->
+                    <article class="project-card glass-card scroll-trigger" data-type="design">
+                        <div class="project-image-wrap">
+                            <!-- Custom sports prediction preview visual -->
+                            <div class="custom-card-visual custom-visual-predict">
+                                <div class="predict-mock-header">
+                                    <span class="match-title">Champions League Finals</span>
+                                    <span class="match-time">LIVE 84'</span>
+                                </div>
+                                <div class="predict-mock-body">
+                                    <div class="team-score">
+                                        <span class="team-name">RMA</span> <span class="score-pill">2</span>
+                                        <span class="versus">vs</span>
+                                        <span class="score-pill">1</span> <span class="team-name">MUN</span>
+                                    </div>
+                                    <div class="predict-options-row">
+                                        <span class="mock-option active">Win RMA (1.45)</span>
+                                        <span class="mock-option">Draw (3.20)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="project-type-tag"><i class="fa-solid fa-palette"></i> Project 3</div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-name">Flappy Bird Game (Pygame)</h3>
+                            <p class="project-desc">
+                                A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.
+                            </p>
+                            
+                            <div class="tech-tag-list">
+                                <span class="tech-tag">Figma</span>
+                                <span class="tech-tag">UI/UX</span>
+                                <span class="tech-tag">Branding</span>
+                                <span class="tech-tag">HTML5</span>
+                            </div>
+                            
+                            <div class="project-links">
+                                <button class="btn btn-sm btn-primary demo-trigger" data-project="festpredict" id="demo-festpredict">
+                                    <i class="fa-solid fa-play"></i> Live Preview
+                                </button>
+                                <a href="#" class="btn btn-sm btn-outline" id="code-festpredict">
+                                    <i class="fa-brands fa-github"></i> GitHub Code
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. EXPERIENCE & EDUCATION SECTION (Strictly per your Screenshots) -->
+        <section id="experience" class="experience-section section-padding scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle"><i class="fa-solid fa-clock-rotate-left"></i> Track Record</span>
+                    <h2 class="section-title">Experience & Education</h2>
+                    <div class="section-underline"></div>
+                </div>
+                
+                <div class="timeline-container">
+                    
+                    <!-- Item 1: University B.Tech -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time">2024 - Present</div>
+                        <div class="timeline-content glass-card">
+                            <h3 class="timeline-title">B.Tech in Computer Science and Business Systems</h3>
+                            <span class="timeline-org"><i class="fa-solid fa-university"></i> Heritage Institute of Technology</span>
+                            <p class="timeline-text">
+                                Currently in 2nd Year. Pursuing an elite dual-perspective degree program merging advanced computational core logic with contemporary business systems workflows.
+                            </p>
+                            <ul class="timeline-list">
+                                <li>Strong academic focus on Data Structures & Algorithms (DSA) and OOPs.</li>
+                                <li>Implementing relational databases and web architectures for enterprise alignment.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Item 2: NPTEL DSA -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time">2025</div>
+                        <div class="timeline-content glass-card">
+                            <h3 class="timeline-title">Data Structures & Algorithms using Python</h3>
+                            <span class="timeline-org"><i class="fa-solid fa-certificate"></i> NPTEL | IIT Madras</span>
+                            <p class="timeline-text">
+                                Completed professional rigorous certification mapping design logic, complexity metrics, linear search algorithms, tree arrays, and sorting methodologies.
+                            </p>
+                            <ul class="timeline-list">
+                                <li>Developed highly optimized problem-solving approaches in algorithmic structures.</li>
+                                <li>Mastered custom logic trees and spatial sorting complexities.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3: NPTEL Business -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-time">2025</div>
+                        <div class="timeline-content glass-card">
+                            <h3 class="timeline-title">Business Fundamentals for Entrepreneurs</h3>
+                            <span class="timeline-org"><i class="fa-solid fa-certificate"></i> NPTEL | IIT Bombay</span>
+                            <p class="timeline-text">
+                                Completed professional entrepreneurship program centered on corporate strategy, startup metrics, financial projections, and customer metrics alignment.
+                            </p>
+                            <ul class="timeline-list">
+                                <li>Gained key insights into scaling computational projects into viable business frameworks.</li>
+                                <li>Studied market analysis, startup lifecycle parameters, and enterprise structures.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 6. CONTACT SECTION (Strictly per your Screenshots) -->
+        <section id="contact" class="contact-section section-padding scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle"><i class="fa-solid fa-address-book"></i> Connect</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                    <div class="section-underline"></div>
+                </div>
+                
+                <div class="contact-grid">
+                    
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-wrapper glass-card">
+                        <h3 class="form-title">Send a Message</h3>
+                        
+                        <form id="contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="form-group floating-input-group">
+                                    <input type="text" id="contact-name" class="form-control" required placeholder=" ">
+                                    <label for="contact-name"><i class="fa-solid fa-user"></i> Full Name</label>
+                                    <span class="error-msg" id="name-error">Please fill in your name.</span>
+                                </div>
+                                
+                                <div class="form-group floating-input-group">
+                                    <input type="email" id="contact-email" class="form-control" required placeholder=" ">
+                                    <label for="contact-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                                    <span class="error-msg" id="email-error">Please fill in a valid email.</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group floating-input-group">
+                                <textarea id="contact-message" class="form-control text-area-ctrl" rows="5" required placeholder=" "></textarea>
+                                <label for="contact-message"><i class="fa-solid fa-comments"></i> Your Message</label>
+                                <span class="error-msg" id="message-error">Please write a brief message.</span>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                                <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                        
+                        <!-- Success Toast Card -->
+                        <div class="form-success-card" id="form-success-card">
+                            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                            <h4 class="success-title">Message Sent!</h4>
+                            <p class="success-text">Thank you for reaching out. I have received your message and will get back to you within 24 hours.</p>
+                            <button class="btn btn-sm btn-primary" id="success-dismiss-btn">Send Another Message</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Info Cards (Email, LinkedIn, GitHub, Socials, per Screenshots) -->
+                    <div class="contact-info-cards">
+                        <div class="info-card glass-card">
+                            <div class="info-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                            <div class="info-details">
+                                <span class="info-label">Email Directly</span>
+                                <a href="mailto:shubhamatwork8@gmail.com" class="info-value">shubhamatwork8@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card glass-card">
+                            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="info-details">
+                                <span class="info-label">Phone Support</span>
+                                <a href="tel:+919973188799" class="info-value">+91 9973188799</a>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card glass-card">
+                            <div class="info-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                            <div class="info-details">
+                                <span class="info-label">LinkedIn</span>
+                                <a href="http://www.linkedin.com/in/shubham-kumar-185b3a351" target="_blank" rel="noopener" class="info-value">linkedin.com/in/shubham-kumar-185b3a351</a>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card glass-card">
+                            <div class="info-icon"><i class="fa-brands fa-github"></i></div>
+                            <div class="info-details">
+                                <span class="info-label">GitHub</span>
+                                <a href="https://github.com/shubhamkumarcsbs28" target="_blank" rel="noopener" class="info-value">github.com/shubhamkumarcsbs28</a>
+                            </div>
+                        </div>
+                        
+                        <div class="closing-friendly-text">
+                            <p class="closing-quote">"Let's build something amazing together."</p>
+                            <p class="closing-desc">Always thrilled to discuss new architectures, clean UI ideas, or full-stack opportunities.</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Project Interactive Live Demo Modal -->
+    <div class="demo-modal" id="demo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-container glass-card">
+            <button class="modal-close" id="modal-close" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Dynamically populated by JS based on project selection -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to Top"><i class="fa-solid fa-angle-up"></i></button>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <p class="footer-copyright">&copy; 2026 Developer Craft. All rights reserved. Built with visual polish.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/shubhamkumarcsbs28" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="http://www.linkedin.com/in/shubham-kumar-185b3a351" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
