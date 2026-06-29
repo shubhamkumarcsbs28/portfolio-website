@@ -278,134 +278,17 @@
                     <button class="filter-btn" data-filter="development" id="filter-fs">Development</button>
                     <button class="filter-btn" data-filter="design" id="filter-ui">Design</button>
                 </div>
+
+                <!-- Admin Manage Projects Button -->
+                <div class="admin-controls">
+                    <button class="btn btn-outline btn-sm admin-add-btn" id="admin-add-btn">
+                        <i class="fa-solid fa-gear"></i> Manage Projects
+                    </button>
+                </div>
                 
                 <!-- Projects Grid (Recommended Layout: 2-3 cards per row) -->
                 <div class="projects-grid" id="projects-grid">
-                    
-                    <!-- Card 1: Placeholder -->
-                    <article class="project-card glass-card scroll-trigger" data-type="development">
-                        <div class="project-image-wrap">
-                            <img src="assets/pennypilot_mockup.png" alt="Featured Web Project Mockup Illustration" class="project-img" loading="lazy">
-                            <div class="project-type-tag"><i class="fa-solid fa-code"></i> Project 1</div>
-                        </div>
-                        <div class="project-content">
-                            <h3 class="project-name">HirePath - Placement Tracker</h3>
-                            <p class="project-desc">
-                                A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.
-                            </p>
-                            
-                            <div class="tech-tag-list">
-                                <span class="tech-tag">React.js</span>
-                                <span class="tech-tag">Node.js</span>
-                                <span class="tech-tag">MySQL</span>
-                                <span class="tech-tag">Tailwind</span>
-                            </div>
-                            
-                            <div class="project-links">
-                                <button class="btn btn-sm btn-primary demo-trigger" data-project="pennypilot" id="demo-pennypilot">
-                                    <i class="fa-solid fa-play"></i> Live Preview
-                                </button>
-                                <a href="#" class="btn btn-sm btn-outline" id="code-pennypilot">
-                                    <i class="fa-brands fa-github"></i> GitHub Code
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Card 2: Placeholder -->
-                    <article class="project-card glass-card scroll-trigger" data-type="development">
-                        <div class="project-image-wrap">
-                            <!-- Custom CSS Lunch customized card visualization -->
-                            <div class="custom-card-visual custom-visual-canteen">
-                                <div class="canteen-mock-nav">
-                                    <span class="canteen-logo">Fuelbox.</span>
-                                    <span class="canteen-wallet"><i class="fa-solid fa-wallet"></i> $84.50</span>
-                                </div>
-                                <div class="canteen-mock-main">
-                                    <div class="canteen-mock-item">
-                                        <div class="item-circle salad-bg">🥗</div>
-                                        <span class="item-name">Greek Salmon Salad</span>
-                                        <div class="item-stars">★★★★★</div>
-                                    </div>
-                                    <div class="canteen-mock-summary">
-                                        <span class="canteen-badge">Subway-Style Meal Builder</span>
-                                        <div class="progress-bar-mock"><div class="progress-fill" style="width: 75%"></div></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project-type-tag"><i class="fa-solid fa-cube"></i> Project 2</div>
-                        </div>
-                        <div class="project-content">
-                            <h3 class="project-name">FuellBox - Smart Canteen</h3>
-                            <p class="project-desc">
-                                A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.
-                            </p>
-                            
-                            <div class="tech-tag-list">
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">CSS3</span>
-                                <span class="tech-tag">Express</span>
-                                <span class="tech-tag">MongoDB</span>
-                            </div>
-                            
-                            <div class="project-links">
-                                <button class="btn btn-sm btn-primary demo-trigger" data-project="fuelbox" id="demo-fuelbox">
-                                    <i class="fa-solid fa-play"></i> Live Preview
-                                </button>
-                                <a href="#" class="btn btn-sm btn-outline" id="code-fuelbox">
-                                    <i class="fa-brands fa-github"></i> GitHub Code
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Card 3: Placeholder -->
-                    <article class="project-card glass-card scroll-trigger" data-type="design">
-                        <div class="project-image-wrap">
-                            <!-- Custom sports prediction preview visual -->
-                            <div class="custom-card-visual custom-visual-predict">
-                                <div class="predict-mock-header">
-                                    <span class="match-title">Champions League Finals</span>
-                                    <span class="match-time">LIVE 84'</span>
-                                </div>
-                                <div class="predict-mock-body">
-                                    <div class="team-score">
-                                        <span class="team-name">RMA</span> <span class="score-pill">2</span>
-                                        <span class="versus">vs</span>
-                                        <span class="score-pill">1</span> <span class="team-name">MUN</span>
-                                    </div>
-                                    <div class="predict-options-row">
-                                        <span class="mock-option active">Win RMA (1.45)</span>
-                                        <span class="mock-option">Draw (3.20)</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="project-type-tag"><i class="fa-solid fa-palette"></i> Project 3</div>
-                        </div>
-                        <div class="project-content">
-                            <h3 class="project-name">Flappy Bird Game (Pygame)</h3>
-                            <p class="project-desc">
-                                A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.
-                            </p>
-                            
-                            <div class="tech-tag-list">
-                                <span class="tech-tag">Figma</span>
-                                <span class="tech-tag">UI/UX</span>
-                                <span class="tech-tag">Branding</span>
-                                <span class="tech-tag">HTML5</span>
-                            </div>
-                            
-                            <div class="project-links">
-                                <button class="btn btn-sm btn-primary demo-trigger" data-project="festpredict" id="demo-festpredict">
-                                    <i class="fa-solid fa-play"></i> Live Preview
-                                </button>
-                                <a href="#" class="btn btn-sm btn-outline" id="code-festpredict">
-                                    <i class="fa-brands fa-github"></i> GitHub Code
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
+                    <!-- Projects will be loaded dynamically -->
                 </div>
             </div>
         </section>
@@ -581,6 +464,134 @@
             <button class="modal-close" id="modal-close" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
             <div class="modal-body" id="modal-body-content">
                 <!-- Dynamically populated by JS based on project selection -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Password Verification Modal -->
+    <div class="admin-modal" id="admin-password-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-backdrop" id="admin-modal-backdrop"></div>
+        <div class="modal-container glass-card admin-modal-container">
+            <button class="modal-close" id="admin-modal-close" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <div class="admin-modal-header">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3 class="modal-project-title">Admin Authentication</h3>
+                    <p class="admin-modal-subtitle">Enter your admin password to manage projects</p>
+                </div>
+                <div class="form-group floating-input-group">
+                    <input type="password" id="admin-password-input" class="form-control" required placeholder=" ">
+                    <label for="admin-password-input"><i class="fa-solid fa-lock"></i> Admin Password</label>
+                    <span class="error-msg" id="password-error">Incorrect password. Please try again.</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="admin-password-submit">
+                    <span>Verify & Continue</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Management Panel Modal -->
+    <div class="admin-modal" id="admin-management-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-backdrop" id="management-modal-backdrop"></div>
+        <div class="modal-container glass-card admin-modal-container">
+            <button class="modal-close" id="management-modal-close" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <div class="admin-modal-header">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h3 class="modal-project-title">Project Management</h3>
+                    <p class="admin-modal-subtitle">Choose an action to manage your projects</p>
+                </div>
+                <div class="admin-actions-grid">
+                    <button class="admin-action-btn" id="admin-delete-action">
+                        <i class="fa-solid fa-trash"></i>
+                        <span>Delete Projects</span>
+                        <small>Remove existing projects from your portfolio</small>
+                    </button>
+                    <button class="admin-action-btn" id="admin-add-action">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span>Add New Project</span>
+                        <small>Create and add a new project to your portfolio</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div class="admin-modal" id="add-project-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-backdrop" id="add-project-backdrop"></div>
+        <div class="modal-container glass-card admin-modal-container add-project-modal">
+            <button class="modal-close" id="add-project-close" aria-label="Close Modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <div class="admin-modal-header">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <h3 class="modal-project-title">Add New Project</h3>
+                    <p class="admin-modal-subtitle">Fill in the project details below</p>
+                </div>
+                
+                <form id="add-project-form" novalidate>
+                    <div class="form-group floating-input-group">
+                        <input type="text" id="project-name" class="form-control" required placeholder=" ">
+                        <label for="project-name"><i class="fa-solid fa-folder"></i> Project Name</label>
+                        <span class="error-msg" id="project-name-error">Please enter project name.</span>
+                    </div>
+
+                    <div class="form-group floating-input-group">
+                        <textarea id="project-desc" class="form-control text-area-ctrl" rows="3" required placeholder=" "></textarea>
+                        <label for="project-desc"><i class="fa-solid fa-align-left"></i> Project Description</label>
+                        <span class="error-msg" id="project-desc-error">Please enter project description.</span>
+                    </div>
+                    
+                    <div class="form-group floating-input-group">
+                        <input type="url" id="project-live-link" class="form-control" required placeholder=" ">
+                        <label for="project-live-link"><i class="fa-solid fa-link"></i> Live Project Link</label>
+                        <span class="error-msg" id="project-live-link-error">Please enter a valid URL.</span>
+                    </div>
+                    
+                    <div class="form-group floating-input-group">
+                        <input type="url" id="project-github-link" class="form-control" required placeholder=" ">
+                        <label for="project-github-link"><i class="fa-brands fa-github"></i> GitHub Link</label>
+                        <span class="error-msg" id="project-github-link-error">Please enter a valid GitHub URL.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fa-solid fa-image"></i> Project Screenshot</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="project-screenshot" class="file-input" accept="image/*">
+                            <label for="project-screenshot" class="file-upload-label">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Choose Image or Drag & Drop</span>
+                            </label>
+                            <div class="file-preview" id="file-preview"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label"><i class="fa-solid fa-tags"></i> Project Type</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="project-type" value="development" checked>
+                                <span class="radio-custom"></span>
+                                <span>Development</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="project-type" value="design">
+                                <span class="radio-custom"></span>
+                                <span>Design</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fa-solid fa-code"></i> Tech Stack (comma separated)</label>
+                        <input type="text" id="project-tech" class="form-control" placeholder="e.g., React, Node.js, MongoDB">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span>Add Project</span> <i class="fa-solid fa-check"></i>
+                    </button>
+                </form>
             </div>
         </div>
     </div>

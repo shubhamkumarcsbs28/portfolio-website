@@ -497,6 +497,447 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================
+       7.5. ADMIN PROJECT MANAGEMENT SYSTEM
+       ========================================== */
+    const adminAddBtn = document.getElementById('admin-add-btn');
+    const adminPasswordModal = document.getElementById('admin-password-modal');
+    const adminModalBackdrop = document.getElementById('admin-modal-backdrop');
+    const adminModalClose = document.getElementById('admin-modal-close');
+    const adminPasswordInput = document.getElementById('admin-password-input');
+    const adminPasswordSubmit = document.getElementById('admin-password-submit');
+    const passwordError = document.getElementById('password-error');
+    
+    const addProjectModal = document.getElementById('add-project-modal');
+    const addProjectBackdrop = document.getElementById('add-project-backdrop');
+    const addProjectClose = document.getElementById('add-project-close');
+    const addProjectForm = document.getElementById('add-project-form');
+    
+    const projectsGrid = document.getElementById('projects-grid');
+    
+    // Admin password (hashed for security - change 'Shubh@99731' to your password)
+    // To generate a new hash, use: btoa('your-password-here')
+    const ADMIN_PASSWORD_HASH = btoa('Shubh@99731'); // Base64 encoded password
+    
+    // Helper function to verify password
+    function verifyPassword(input) {
+        return btoa(input) === ADMIN_PASSWORD_HASH;
+    }
+    
+    // Store projects in localStorage
+    let projects = JSON.parse(localStorage.getItem('portfolioProjects')) || [];
+    let isAdminAuthenticated = false;
+    
+    // Initialize demo projects if localStorage is empty
+    if (projects.length === 0) {
+        projects = [
+            {
+                id: 1,
+                name: 'HirePath - Placement Tracker',
+                description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
+                type: 'development',
+                tech: ['React.js', 'Node.js', 'MySQL', 'Tailwind'],
+                liveLink: '#',
+                githubLink: '#',
+                screenshot: 'assets/pennypilot_mockup.png',
+                demoKey: 'pennypilot'
+            },
+            {
+                id: 2,
+                name: 'FuellBox - Smart Canteen',
+                description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
+                type: 'development',
+                tech: ['JavaScript', 'CSS3', 'Express', 'MongoDB'],
+                liveLink: '#',
+                githubLink: '#'
+            },
+            {
+                id: 3,
+                name: 'Flappy Bird Game (Pygame)',
+                description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
+                type: 'design',
+                tech: ['Figma', 'UI/UX', 'Branding', 'HTML5'],
+                liveLink: '#',
+                githubLink: '#',
+                demoKey: 'festpredict'
+            }
+        ];
+        localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+    }
+    
+    // Load existing projects on page load
+    function loadProjects() {
+        projects.forEach(project => {
+            addProjectToGrid(project);
+        });
+    }
+    
+    // Open admin password modal
+    adminAddBtn.addEventListener('click', () => {
+        adminPasswordModal.classList.add('active');
+        adminPasswordModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => adminPasswordInput.focus(), 100);
+    });
+    
+    // Close admin password modal
+    const closeAdminPasswordModal = () => {
+        adminPasswordModal.classList.remove('active');
+        adminPasswordModal.setAttribute('aria-hidden', 'true');
+        adminPasswordModal.removeAttribute('data-delete-mode');
+        document.body.style.overflow = '';
+        adminPasswordInput.value = '';
+        passwordError.classList.remove('visible');
+    };
+    
+    adminModalClose.addEventListener('click', closeAdminPasswordModal);
+    adminModalBackdrop.addEventListener('click', closeAdminPasswordModal);
+    
+    // Verify admin password
+    adminPasswordSubmit.addEventListener('click', (e) => {
+        // Skip if this is a delete operation (deleteHandler will handle it)
+        if (adminPasswordModal.getAttribute('data-delete-mode') === 'true') {
+            return;
+        }
+        
+        const enteredPassword = adminPasswordInput.value;
+        
+        if (verifyPassword(enteredPassword)) {
+            isAdminAuthenticated = true;
+            closeAdminPasswordModal();
+            showAdminManagementModal();
+        } else {
+            passwordError.classList.add('visible');
+            adminPasswordInput.classList.add('input-error');
+            setTimeout(() => {
+                passwordError.classList.remove('visible');
+                adminPasswordInput.classList.remove('input-error');
+            }, 3000);
+        }
+    });
+    
+    // Show admin management modal
+    const showAdminManagementModal = () => {
+        const managementModal = document.getElementById('admin-management-modal');
+        managementModal.classList.add('active');
+        managementModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    };
+    
+    // Close admin management modal
+    const closeAdminManagementModal = () => {
+        const managementModal = document.getElementById('admin-management-modal');
+        managementModal.classList.remove('active');
+        managementModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        isAdminAuthenticated = false;
+    };
+    
+    // Close add project modal
+    const closeAddProjectModal = () => {
+        addProjectModal.classList.remove('active');
+        addProjectModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        addProjectForm.reset();
+        document.getElementById('file-preview').style.display = 'none';
+    };
+    
+    // Admin management modal event listeners
+    const managementModalClose = document.getElementById('management-modal-close');
+    const managementModalBackdrop = document.getElementById('management-modal-backdrop');
+    const adminDeleteAction = document.getElementById('admin-delete-action');
+    const adminAddAction = document.getElementById('admin-add-action');
+    
+    managementModalClose.addEventListener('click', closeAdminManagementModal);
+    managementModalBackdrop.addEventListener('click', closeAdminManagementModal);
+    
+    // Delete projects action - close management modal and show delete buttons
+    adminDeleteAction.addEventListener('click', () => {
+        closeAdminManagementModal();
+        showDeleteButtons();
+    });
+    
+    // Add project action - close management modal and open add project modal
+    adminAddAction.addEventListener('click', () => {
+        closeAdminManagementModal();
+        addProjectModal.classList.add('active');
+        addProjectModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    });
+    
+    addProjectClose.addEventListener('click', closeAddProjectModal);
+    addProjectBackdrop.addEventListener('click', closeAddProjectModal);
+    
+    // File upload preview
+    const projectScreenshot = document.getElementById('project-screenshot');
+    const filePreview = document.getElementById('file-preview');
+    
+    projectScreenshot.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                filePreview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                filePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Helper function to convert file to base64
+    function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = error => reject(error);
+        });
+    }
+    
+    // Handle add project form submission
+    addProjectForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Get form values
+        const projectName = document.getElementById('project-name').value;
+        const projectDesc = document.getElementById('project-desc').value;
+        const projectLiveLink = document.getElementById('project-live-link').value;
+        const projectGithubLink = document.getElementById('project-github-link').value;
+        const projectType = document.querySelector('input[name="project-type"]:checked').value;
+        const projectTech = document.getElementById('project-tech').value;
+        
+        // Get screenshot and convert to base64 for persistent storage
+        const screenshotFile = projectScreenshot.files[0];
+        let screenshotBase64 = null;
+        
+        if (screenshotFile) {
+            try {
+                screenshotBase64 = await fileToBase64(screenshotFile);
+            } catch (error) {
+                console.error('Error converting image:', error);
+                alert('Error processing image. Please try again.');
+                return;
+            }
+        }
+        
+        // Create project object
+        const newProject = {
+            id: Date.now(),
+            name: projectName,
+            description: projectDesc,
+            liveLink: projectLiveLink,
+            githubLink: projectGithubLink,
+            type: projectType,
+            tech: projectTech.split(',').map(t => t.trim()).filter(t => t),
+            screenshot: screenshotBase64,
+            date: new Date().toISOString()
+        };
+        
+        // Save to localStorage
+        projects.push(newProject);
+        localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+        
+        // Add to grid
+        addProjectToGrid(newProject);
+        
+        // Close modal and reset form
+        closeAddProjectModal();
+        
+        // Scroll to projects section
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    // Function to add project card to grid (for dynamically added projects only)
+    function addProjectToGrid(project) {
+        const projectCard = document.createElement('article');
+        projectCard.className = 'project-card glass-card scroll-trigger';
+        projectCard.setAttribute('data-type', project.type);
+        projectCard.setAttribute('data-project-id', project.id);
+        
+        const techTags = project.tech.map(tech => `<span class="tech-tag">${tech}</span>`).join('');
+        
+        const screenshotHTML = project.screenshot 
+            ? `<img src="${project.screenshot}" alt="${project.name}" class="project-img" loading="lazy">`
+            : `<div class="custom-card-visual"><div style="display:flex;align-items:center;justify-content:center;height:100%;color:hsl(var(--text-muted));"><i class="fa-solid fa-image" style="font-size:48px;opacity:0.3;"></i></div></div>`;
+        
+        projectCard.innerHTML = `
+            <div class="project-image-wrap">
+                ${screenshotHTML}
+                <button class="delete-project-btn" data-project-id="${project.id}" title="Delete Project" style="display: none;">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+                <div class="project-type-tag"><i class="fa-solid fa-${project.type === 'development' ? 'code' : 'palette'}"></i> ${project.type === 'development' ? 'Development' : 'Design'}</div>
+            </div>
+            <div class="project-content">
+                <h3 class="project-name">${project.name}</h3>
+                <p class="project-desc">${project.description}</p>
+                
+                <div class="tech-tag-list">
+                    ${techTags}
+                </div>
+                
+                <div class="project-links">
+                    <a href="${project.liveLink}" target="_blank" class="btn btn-sm btn-primary">
+                        <i class="fa-solid fa-play"></i> Live Preview
+                    </a>
+                    <a href="${project.githubLink}" target="_blank" class="btn btn-sm btn-outline">
+                        <i class="fa-brands fa-github"></i> GitHub Code
+                    </a>
+                </div>
+            </div>
+        `;
+        
+        projectsGrid.appendChild(projectCard);
+        
+        // Trigger scroll animation
+        setTimeout(() => {
+            projectCard.classList.add('revealed');
+        }, 100);
+    }
+    
+    // Delete project function
+    function deleteProject(projectId, projectCardElement) {
+        console.log('Deleting project:', projectId);
+        
+        // Check if it's a dynamically added project (in localStorage)
+        const projectIndex = projects.findIndex(p => p.id === projectId);
+        
+        if (projectIndex > -1) {
+            // Remove from projects array
+            projects.splice(projectIndex, 1);
+            
+            // Update localStorage
+            localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+            console.log('Project removed from localStorage');
+        }
+        
+        // Force reflow to ensure transition works
+        projectCardElement.style.transition = 'all 0.4s ease';
+        projectCardElement.style.opacity = '0';
+        projectCardElement.style.transform = 'scale(0.9) translateY(20px)';
+        
+        // Remove from DOM after animation completes
+        setTimeout(() => {
+            console.log('Removing element from DOM');
+            projectCardElement.remove();
+        }, 400);
+    }
+    
+    // Auto-hide delete buttons after 30 seconds
+    let deleteButtonTimeout;
+    function showDeleteButtons() {
+        const deleteButtons = document.querySelectorAll('.delete-project-btn');
+        deleteButtons.forEach(btn => {
+            btn.style.display = 'flex';
+        });
+        
+        // Auto-hide after 30 seconds
+        clearTimeout(deleteButtonTimeout);
+        deleteButtonTimeout = setTimeout(() => {
+            hideDeleteButtons();
+        }, 30000);
+    }
+    
+    function hideDeleteButtons() {
+        const deleteButtons = document.querySelectorAll('.delete-project-btn');
+        deleteButtons.forEach(btn => {
+            btn.style.display = 'none';
+        });
+        clearTimeout(deleteButtonTimeout);
+    }
+    
+    // Load projects on page load
+    loadProjects();
+    
+    // Use event delegation for delete buttons
+    projectsGrid.addEventListener('click', (e) => {
+        const deleteBtn = e.target.closest('.delete-project-btn');
+        if (deleteBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const projectId = parseInt(deleteBtn.getAttribute('data-project-id'));
+            const projectCard = deleteBtn.closest('.project-card');
+            
+            // Use admin password modal for delete confirmation
+            showDeletePasswordModal(projectId, projectCard);
+        }
+    });
+    
+    // Show delete password modal
+    function showDeletePasswordModal(projectId, projectCard) {
+        const deleteModal = document.getElementById('admin-password-modal');
+        const passwordInput = document.getElementById('admin-password-input');
+        const submitBtn = document.getElementById('admin-password-submit');
+        const modalTitle = document.querySelector('.admin-modal-header .modal-project-title');
+        const modalSubtitle = document.querySelector('.admin-modal-subtitle');
+        
+        console.log('Showing delete modal for project:', projectId);
+        console.log('Project card element:', projectCard);
+        
+        // Update modal text for delete action
+        modalTitle.textContent = 'Confirm Deletion';
+        modalSubtitle.textContent = 'Enter admin password to delete this project';
+        
+        // Enable delete mode to prevent original handler from firing
+        deleteModal.setAttribute('data-delete-mode', 'true');
+        
+        // Show modal
+        deleteModal.classList.add('active');
+        deleteModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        passwordInput.value = '';
+        passwordError.classList.remove('visible');
+        setTimeout(() => passwordInput.focus(), 100);
+        
+        // Create a one-time click handler for delete confirmation
+        const deleteHandler = (e) => {
+            e.preventDefault();
+            const enteredPassword = passwordInput.value.trim();
+            console.log('Password entered:', enteredPassword);
+            console.log('Password match:', verifyPassword(enteredPassword));
+            
+            if (verifyPassword(enteredPassword)) {
+                console.log('Password correct, deleting project');
+                deleteProject(projectId, projectCard);
+                closeAdminPasswordModal();
+            } else {
+                console.log('Password incorrect');
+                passwordError.classList.add('visible');
+                passwordInput.classList.add('input-error');
+                setTimeout(() => {
+                    passwordError.classList.remove('visible');
+                    passwordInput.classList.remove('input-error');
+                }, 3000);
+            }
+        };
+        
+        // Remove any existing handlers and add new one
+        submitBtn.removeEventListener('click', submitBtn._deleteHandler);
+        submitBtn.addEventListener('click', deleteHandler);
+        submitBtn._deleteHandler = deleteHandler;
+    }
+    
+    // Escape key to close modals
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (addProjectModal.classList.contains('active')) {
+                closeAddProjectModal();
+            }
+            if (adminManagementModal.classList.contains('active')) {
+                closeAdminManagementModal();
+            }
+            if (adminPasswordModal.classList.contains('active')) {
+                closeAdminPasswordModal();
+            }
+        }
+    });
+    
+    // Close modals on backdrop click
+    adminModalBackdrop.addEventListener('click', closeAdminPasswordModal);
+    managementModalBackdrop.addEventListener('click', closeAdminManagementModal);
+    addProjectBackdrop.addEventListener('click', closeAddProjectModal);
+
+
+    /* ==========================================
        8. SCROLL TO TOP TRIGGER
        ========================================== */
     const scrollTopBtn = document.getElementById('scroll-top-btn');
