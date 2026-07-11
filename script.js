@@ -497,8 +497,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================
-       7.5. ADMIN PROJECT MANAGEMENT SYSTEM
-       ========================================== */
+        7.5. ADMIN PROJECT MANAGEMENT SYSTEM
+        ========================================== */
     const adminAddBtn = document.getElementById('admin-add-btn');
     const adminPasswordModal = document.getElementById('admin-password-modal');
     const adminModalBackdrop = document.getElementById('admin-modal-backdrop');
@@ -523,45 +523,106 @@ document.addEventListener('DOMContentLoaded', () => {
         return btoa(input) === ADMIN_PASSWORD_HASH;
     }
     
-    // Store projects in localStorage
-    let projects = JSON.parse(localStorage.getItem('portfolioProjects')) || [];
+    // Store projects in Firebase
+    let projects = [];
     let isAdminAuthenticated = false;
+    let db = null;
     
-    // Initialize demo projects if localStorage is empty
-    if (projects.length === 0) {
-        projects = [
-            {
-                id: 1,
-                name: 'HirePath - Placement Tracker',
-                description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
-                type: 'development',
-                tech: ['React.js', 'Node.js', 'MySQL', 'Tailwind'],
-                liveLink: '#',
-                githubLink: '#',
-                screenshot: 'assets/pennypilot_mockup.png',
-                demoKey: 'pennypilot'
-            },
-            {
-                id: 2,
-                name: 'FuellBox - Smart Canteen',
-                description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
-                type: 'development',
-                tech: ['JavaScript', 'CSS3', 'Express', 'MongoDB'],
-                liveLink: '#',
-                githubLink: '#'
-            },
-            {
-                id: 3,
-                name: 'Flappy Bird Game (Pygame)',
-                description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
-                type: 'design',
-                tech: ['Figma', 'UI/UX', 'Branding', 'HTML5'],
-                liveLink: '#',
-                githubLink: '#',
-                demoKey: 'festpredict'
+    // Demo projects for initial load
+    const demoProjects = [
+        {
+            id: 1,
+            name: 'HirePath - Placement Tracker',
+            description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
+            type: 'development',
+            tech: ['React.js', 'Node.js', 'MySQL', 'Tailwind'],
+            liveLink: '#',
+            githubLink: '#',
+            screenshot: 'assets/pennypilot_mockup.png',
+            demoKey: 'pennypilot'
+        },
+        {
+            id: 2,
+            name: 'FuellBox - Smart Canteen',
+            description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
+            type: 'development',
+            tech: ['JavaScript', 'CSS3', 'Express', 'MongoDB'],
+            liveLink: '#',
+            githubLink: '#'
+        },
+        {
+            id: 3,
+            name: 'Flappy Bird Game (Pygame)',
+            description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
+            type: 'design',
+            tech: ['Figma', 'UI/UX', 'Branding', 'HTML5'],
+            liveLink: '#',
+            githubLink: '#',
+            demoKey: 'festpredict'
+        }
+    ];
+    
+    // Initialize Firebase and load projects
+    async function initializeProjects() {
+        try {
+            // Check if Firebase is available
+            if (typeof firebase === 'undefined' || !firebase.firestore) {
+                console.warn('Firebase not loaded, falling back to localStorage');
+                loadFromLocalStorage();
+                return;
             }
-        ];
-        localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+            
+            db = firebase.firestore();
+            console.log('Firebase initialized successfully');
+            
+            // Try to load projects from Firebase
+            await loadProjectsFromFirebase();
+        } catch (error) {
+            console.error('Error initializing Firebase:', error);
+            console.warn('Falling back to localStorage');
+            loadFromLocalStorage();
+        }
+    }
+    
+    // Load projects from Firebase
+    async function loadProjectsFromFirebase() {
+        try {
+            const snapshot = await db.collection('projects').get();
+            
+            if (snapshot.empty) {
+                console.log('No projects in Firebase, loading demo projects');
+                // Load demo projects into Firebase
+                for (const project of demoProjects) {
+                    await db.collection('projects').add(project);
+                }
+                projects = demoProjects;
+            } else {
+                projects = snapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data()
+                }));
+                console.log('Loaded projects from Firebase:', projects.length);
+            }
+            
+            // Clear grid and reload
+            projectsGrid.innerHTML = '';
+            loadProjects();
+        } catch (error) {
+            console.error('Error loading from Firebase:', error);
+            loadFromLocalStorage();
+        }
+    }
+    
+    // Fallback to localStorage
+    function loadFromLocalStorage() {
+        const stored = localStorage.getItem('portfolioProjects');
+        if (stored) {
+            projects = JSON.parse(stored);
+        } else {
+            projects = demoProjects;
+            localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+        }
+        loadProjects();
     }
     
     // Load existing projects on page load
@@ -721,7 +782,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Create project object
         const newProject = {
-            id: Date.now(),
             name: projectName,
             description: projectDesc,
             liveLink: projectLiveLink,
@@ -732,18 +792,35 @@ document.addEventListener('DOMContentLoaded', () => {
             date: new Date().toISOString()
         };
         
-        // Save to localStorage
-        projects.push(newProject);
-        localStorage.setItem('portfolioProjects', JSON.stringify(projects));
-        
-        // Add to grid
-        addProjectToGrid(newProject);
-        
-        // Close modal and reset form
-        closeAddProjectModal();
-        
-        // Scroll to projects section
-        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+        try {
+            if (db) {
+                // Save to Firebase
+                const docRef = await db.collection('projects').add(newProject);
+                newProject.id = docRef.id;
+                console.log('Project saved to Firebase with ID:', docRef.id);
+            } else {
+                // Fallback to localStorage
+                newProject.id = Date.now();
+                projects.push(newProject);
+                localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+                console.log('Project saved to localStorage');
+            }
+            
+            // Add to grid
+            addProjectToGrid(newProject);
+            
+            // Close modal and reset form
+            closeAddProjectModal();
+            
+            // Scroll to projects section
+            document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+            
+            // Show success message
+            alert('Project added successfully!');
+        } catch (error) {
+            console.error('Error saving project:', error);
+            alert('Error saving project. Please try again.');
+        }
     });
     
     // Function to add project card to grid (for dynamically added projects only)
@@ -795,31 +872,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     
     // Delete project function
-    function deleteProject(projectId, projectCardElement) {
+    async function deleteProject(projectId, projectCardElement) {
         console.log('Deleting project:', projectId);
         
-        // Check if it's a dynamically added project (in localStorage)
-        const projectIndex = projects.findIndex(p => p.id === projectId);
-        
-        if (projectIndex > -1) {
-            // Remove from projects array
-            projects.splice(projectIndex, 1);
+        try {
+            if (db) {
+                // Delete from Firebase
+                await db.collection('projects').doc(projectId).delete();
+                console.log('Project deleted from Firebase');
+            } else {
+                // Fallback to localStorage
+                const projectIndex = projects.findIndex(p => p.id === projectId);
+                if (projectIndex > -1) {
+                    projects.splice(projectIndex, 1);
+                    localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+                    console.log('Project removed from localStorage');
+                }
+            }
             
-            // Update localStorage
-            localStorage.setItem('portfolioProjects', JSON.stringify(projects));
-            console.log('Project removed from localStorage');
+            // Force reflow to ensure transition works
+            projectCardElement.style.transition = 'all 0.4s ease';
+            projectCardElement.style.opacity = '0';
+            projectCardElement.style.transform = 'scale(0.9) translateY(20px)';
+            
+            // Remove from DOM after animation completes
+            setTimeout(() => {
+                console.log('Removing element from DOM');
+                projectCardElement.remove();
+            }, 400);
+            
+            // Show success message
+            alert('Project deleted successfully!');
+        } catch (error) {
+            console.error('Error deleting project:', error);
+            alert('Error deleting project. Please try again.');
         }
-        
-        // Force reflow to ensure transition works
-        projectCardElement.style.transition = 'all 0.4s ease';
-        projectCardElement.style.opacity = '0';
-        projectCardElement.style.transform = 'scale(0.9) translateY(20px)';
-        
-        // Remove from DOM after animation completes
-        setTimeout(() => {
-            console.log('Removing element from DOM');
-            projectCardElement.remove();
-        }, 400);
     }
     
     // Auto-hide delete buttons after 30 seconds
@@ -845,8 +932,8 @@ document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(deleteButtonTimeout);
     }
     
-    // Load projects on page load
-    loadProjects();
+    // Initialize projects on page load
+    initializeProjects();
     
     // Use event delegation for delete buttons
     projectsGrid.addEventListener('click', (e) => {
