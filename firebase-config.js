@@ -11,13 +11,35 @@ const firebaseConfig = {
     appId: "YOUR_APP_ID"
 };
 
-// Initialize Firebase
-firebase.initializeApp(firebaseConfig);
+// Check if Firebase is properly configured
+function isFirebaseConfigured() {
+    return firebaseConfig.apiKey !== "YOUR_API_KEY" && 
+           firebaseConfig.projectId !== "YOUR_PROJECT_ID";
+}
 
-// Initialize Firestore
-const db = firebase.firestore();
+// Initialize Firebase only if configured
+let db = null;
+if (isFirebaseConfigured() && typeof firebase !== 'undefined') {
+    try {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        console.log('✅ Firebase initialized successfully');
+    } catch (error) {
+        console.error('❌ Firebase initialization error:', error);
+        db = null;
+    }
+} else {
+    console.warn('⚠️ Firebase not configured. Using localStorage fallback.');
+    console.warn('📝 Follow FIREBASE_SETUP.md to configure Firebase for cross-device sync.');
+}
+
+// Make functions globally accessible
+if (typeof window !== 'undefined') {
+    window.isFirebaseConfigured = isFirebaseConfigured;
+    window.db = db;
+}
 
 // Export for use in other files
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { db };
+    module.exports = { db, isFirebaseConfigured };
 }

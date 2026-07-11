@@ -565,9 +565,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize Firebase and load projects
     async function initializeProjects() {
         try {
+            // Check if Firebase is properly configured
+            if (typeof isFirebaseConfigured === 'function' && !isFirebaseConfigured()) {
+                console.warn('Firebase not configured, using localStorage');
+                loadFromLocalStorage();
+                return;
+            }
+            
             // Check if Firebase is available
             if (typeof firebase === 'undefined' || !firebase.firestore) {
-                console.warn('Firebase not loaded, falling back to localStorage');
+                console.warn('Firebase SDK not loaded, falling back to localStorage');
                 loadFromLocalStorage();
                 return;
             }
