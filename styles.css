@@ -472,6 +472,152 @@ img {
     100% { transform: translateY(0px); }
 }
 
+/* -------------------------------------------------------------
+   INTERACTIVE AVATAR WITH TOOLTIP
+   ------------------------------------------------------------- */
+.avatar-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.hero-image {
+    width: 100%;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid hsla(var(--border-glass) / 0.05);
+    filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.3));
+    transition: var(--transition-smooth);
+}
+
+.avatar-container:hover .hero-image {
+    transform: translateY(-8px) rotate(1deg) scale(1.05);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px hsla(var(--primary) / 0.3);
+}
+
+/* Tooltip Styles */
+.avatar-tooltip {
+    position: absolute;
+    bottom: calc(100% + 20px);
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: hsla(var(--bg-glass) / 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsla(var(--border-glass) / 0.15);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    min-width: 280px;
+    max-width: 320px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px hsla(var(--primary) / 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.avatar-container:hover .avatar-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.tooltip-content {
+    position: relative;
+    z-index: 2;
+}
+
+.tooltip-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: hsl(var(--primary));
+    margin-bottom: 12px;
+}
+
+.tooltip-header i {
+    font-size: 20px;
+    animation: waveHand 1s ease-in-out infinite;
+}
+
+@keyframes waveHand {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(20deg); }
+    75% { transform: rotate(-20deg); }
+}
+
+.tooltip-text {
+    font-size: 14px;
+    color: hsl(var(--text-muted));
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.tooltip-footer {
+    padding-top: 10px;
+    border-top: 1px solid hsla(var(--border-glass) / 0.1);
+}
+
+.tooltip-hint {
+    font-size: 11px;
+    color: hsl(var(--text-dim));
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tooltip-arrow {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 16px;
+    height: 16px;
+    background: hsla(var(--bg-glass) / 0.95);
+    border-right: 1px solid hsla(var(--border-glass) / 0.15);
+    border-bottom: 1px solid hsla(var(--border-glass) / 0.15);
+    z-index: 1;
+}
+
+/* Tooltip message variations */
+.avatar-tooltip.message-intro .tooltip-text {
+    color: hsl(var(--text-primary));
+}
+
+.avatar-tooltip.message-skills .tooltip-header {
+    color: hsl(var(--accent));
+}
+
+.avatar-tooltip.message-contact .tooltip-header {
+    color: #f59e0b;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .avatar-tooltip {
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        min-width: 240px;
+        max-width: 280px;
+        padding: 16px;
+    }
+    
+    .avatar-container:hover .avatar-tooltip {
+        transform: translateX(-50%) translateY(0);
+    }
+    
+    .tooltip-arrow {
+        left: 50%;
+        transform: translateX(-50%) rotate(45deg);
+    }
+}
+
 /* Hero Scroll Mouse Icon Indicator */
 .scroll-indicator {
     position: absolute;

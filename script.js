@@ -941,6 +941,157 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Initialize projects on page load
     initializeProjects();
+
+    /* ==========================================
+       8. INTERACTIVE AVATAR TOOLTIP SYSTEM
+       ========================================== */
+    const avatarContainer = document.getElementById('avatar-container');
+    const avatarTooltip = document.getElementById('avatar-tooltip');
+    
+    // Array of cool introduction messages
+    const avatarMessages = [
+        {
+            header: "Hey there! 👋",
+            text: "I'm Shubham Kumar, a passionate developer who loves building cool stuff with code!",
+            icon: "fa-hand-wave",
+            type: "intro"
+        },
+        {
+            header: "💻 Full-Stack Wizard",
+            text: "I craft high-performance web apps with React, Node.js, and modern databases. Always learning, always building!",
+            icon: "fa-wand-magic-sparkles",
+            type: "skills"
+        },
+        {
+            header: "🚀 Let's Collaborate!",
+            text: "Open to internships, projects, and exciting opportunities. Drop me a message in the contact section!",
+            icon: "fa-rocket",
+            type: "contact"
+        },
+        {
+            header: "🎨 Design + Code",
+            text: "I blend clean code with stunning UI/UX. Because great software needs both logic and beauty!",
+            icon: "fa-palette",
+            type: "skills"
+        },
+        {
+            header: "☕ Coffee Powered",
+            text: "Fueled by coffee and curiosity. Currently building awesome things in Kolkata, India!",
+            icon: "fa-mug-hot",
+            type: "intro"
+        }
+    ];
+    
+    let currentMessageIndex = 0;
+    let messageInterval;
+    let isHovering = false;
+    
+    // Update tooltip content
+    function updateTooltipMessage(message) {
+        const tooltipHeader = avatarTooltip.querySelector('.tooltip-header');
+        const tooltipText = avatarTooltip.querySelector('.tooltip-text');
+        
+        tooltipHeader.innerHTML = `
+            <i class="fa-solid ${message.icon}"></i>
+            <span>${message.header}</span>
+        `;
+        
+        tooltipText.textContent = message.text;
+        
+        // Update tooltip type class for color variations
+        avatarTooltip.className = `avatar-tooltip message-${message.type}`;
+    }
+    
+    // Rotate to next message
+    function rotateMessage() {
+        if (!isHovering) return;
+        
+        currentMessageIndex = (currentMessageIndex + 1) % avatarMessages.length;
+        updateTooltipMessage(avatarMessages[currentMessageIndex]);
+    }
+    
+    // Start message rotation
+    function startMessageRotation() {
+        isHovering = true;
+        currentMessageIndex = 0;
+        updateTooltipMessage(avatarMessages[0]);
+        
+        // Change message every 3 seconds
+        messageInterval = setInterval(rotateMessage, 3000);
+    }
+    
+    // Stop message rotation
+    function stopMessageRotation() {
+        isHovering = false;
+        clearInterval(messageInterval);
+    }
+    
+    // Add event listeners to avatar
+    if (avatarContainer) {
+        avatarContainer.addEventListener('mouseenter', startMessageRotation);
+        avatarContainer.addEventListener('mouseleave', stopMessageRotation);
+        
+        // Touch support for mobile
+        avatarContainer.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (isHovering) {
+                stopMessageRotation();
+            } else {
+                startMessageRotation();
+            }
+        });
+        
+        // Click to copy contact info (optional cool feature)
+        avatarContainer.addEventListener('click', () => {
+            const currentMessage = avatarMessages[currentMessageIndex];
+            
+            if (currentMessage.type === 'contact') {
+                // Create a temporary notification
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: hsla(var(--bg-glass) / 0.95);
+                    backdrop-filter: blur(20px);
+                    border: 1px solid hsla(var(--border-glass) / 0.15);
+                    border-radius: var(--border-radius-md);
+                    padding: 24px 32px;
+                    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+                    z-index: 10000;
+                    font-family: 'Outfit', sans-serif;
+                    text-align: center;
+                    animation: fadeInOut 2s ease-in-out;
+                `;
+                notification.innerHTML = `
+                    <div style="font-size: 32px; margin-bottom: 12px;">📧</div>
+                    <div style="font-size: 14px; color: hsl(var(--text-muted)); margin-bottom: 8px;">Email me at:</div>
+                    <div style="font-size: 16px; font-weight: 700; color: hsl(var(--primary));">shubhamatwork8@gmail.com</div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    setTimeout(() => notification.remove(), 300);
+                }, 1700);
+            }
+        });
+    }
+    
+    // Add fadeInOut animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            15% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+        }
+    `;
+    document.head.appendChild(style);
     
     // Use event delegation for delete buttons
     projectsGrid.addEventListener('click', (e) => {
