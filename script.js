@@ -901,14 +901,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Delete project function
     async function deleteProject(projectId, projectCardElement) {
         console.log('Deleting project:', projectId);
+        console.log('Project ID type:', typeof projectId);
         
         try {
             if (db) {
                 // Delete from Firebase
+                console.log('Attempting to delete from Firebase...');
                 await db.collection('projects').doc(projectId).delete();
-                console.log('Project deleted from Firebase');
+                console.log('✅ Project deleted from Firebase');
             } else {
                 // Fallback to localStorage
+                console.log('Using localStorage fallback');
                 const projectIndex = projects.findIndex(p => p.id === projectId);
                 if (projectIndex > -1) {
                     projects.splice(projectIndex, 1);
@@ -931,8 +934,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // Show success message
             alert('Project deleted successfully!');
         } catch (error) {
-            console.error('Error deleting project:', error);
-            alert('Error deleting project. Please try again.');
+            console.error('❌ Error deleting project:', error);
+            console.error('Error code:', error.code);
+            console.error('Error message:', error.message);
+            alert(`Error deleting project: ${error.message}\n\nCheck console for details.`);
         }
     }
     
@@ -1119,7 +1124,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (deleteBtn) {
             e.preventDefault();
             e.stopPropagation();
-            const projectId = parseInt(deleteBtn.getAttribute('data-project-id'));
+            const projectId = deleteBtn.getAttribute('data-project-id');
             const projectCard = deleteBtn.closest('.project-card');
             
             // Use admin password modal for delete confirmation
