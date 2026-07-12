@@ -528,39 +528,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let isAdminAuthenticated = false;
     let db = null;
     
-    // Demo projects for initial load
-    const demoProjects = [
-        {
-            id: 1,
-            name: 'HirePath - Placement Tracker',
-            description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
-            type: 'development',
-            tech: ['React.js', 'Node.js', 'MySQL', 'Tailwind'],
-            liveLink: '#',
-            githubLink: '#',
-            screenshot: 'assets/pennypilot_mockup.png',
-            demoKey: 'pennypilot'
-        },
-        {
-            id: 2,
-            name: 'FuellBox - Smart Canteen',
-            description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
-            type: 'development',
-            tech: ['JavaScript', 'CSS3', 'Express', 'MongoDB'],
-            liveLink: '#',
-            githubLink: '#'
-        },
-        {
-            id: 3,
-            name: 'Flappy Bird Game (Pygame)',
-            description: 'A high-end project description goes here. Share what business problems your application solves, and what impressive code features or databases you deployed.',
-            type: 'design',
-            tech: ['Figma', 'UI/UX', 'Branding', 'HTML5'],
-            liveLink: '#',
-            githubLink: '#',
-            demoKey: 'festpredict'
-        }
-    ];
+    // Demo projects for initial load - EMPTY (no demo projects)
+    const demoProjects = [];
     
     // Initialize Firebase and load projects
     async function initializeProjects() {
@@ -608,13 +577,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         console.log('🔥 Firebase real-time update detected');
                         
                         if (snapshot.empty) {
-                            console.log('No projects in Firebase, loading demo projects');
-                            // Load demo projects into Firebase
-                            const addPromises = demoProjects.map(project => 
-                                db.collection('projects').add(project)
-                            );
-                            await Promise.all(addPromises);
-                            projects = demoProjects;
+                            console.log('No projects in Firebase - projects section will be empty');
+                            projects = [];
                         } else {
                             projects = snapshot.docs.map(doc => ({
                                 id: doc.id,
@@ -1125,6 +1089,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             e.stopPropagation();
             const projectId = deleteBtn.getAttribute('data-project-id');
+            console.log('Delete button clicked, projectId:', projectId, 'type:', typeof projectId);
             const projectCard = deleteBtn.closest('.project-card');
             
             // Use admin password modal for delete confirmation
