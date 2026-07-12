@@ -591,33 +591,53 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
-    // Load projects from Firebase
-    async function loadProjectsFromFirebase() {
-        try {
-            const snapshot = await db.collection('projects').get();
-            
-            if (snapshot.empty) {
-                console.log('No projects in Firebase, loading demo projects');
-                // Load demo projects into Firebase
-                for (const project of demoProjects) {
-                    await db.collection('projects').add(project);
+    // Real-time listener for Firebase updates
+    let firebaseListener = null;
+    
+    function loadProjectsFromFirebase() {
+        return new Promise((resolve, reject) => {
+            try {
+                // Remove existing listener if any
+                if (firebaseListener) {
+                    firebaseListener();
                 }
-                projects = demoProjects;
-            } else {
-                projects = snapshot.docs.map(doc => ({
-                    id: doc.id,
-                    ...doc.data()
-                }));
-                console.log('Loaded projects from Firebase:', projects.length);
+                
+                // Real-time listener for projects collection
+                firebaseListener = db.collection('projects')
+                    .onSnapshot(async (snapshot) => {
+                        console.log('🔥 Firebase real-time update detected');
+                        
+                        if (snapshot.empty) {
+                            console.log('No projects in Firebase, loading demo projects');
+                            // Load demo projects into Firebase
+                            const addPromises = demoProjects.map(project => 
+                                db.collection('projects').add(project)
+                            );
+                            await Promise.all(addPromises);
+                            projects = demoProjects;
+                        } else {
+                            projects = snapshot.docs.map(doc => ({
+                                id: doc.id,
+                                ...doc.data()
+                            }));
+                            console.log('✅ Projects synced from Firebase:', projects.length);
+                        }
+                        
+                        // Clear grid and reload
+                        projectsGrid.innerHTML = '';
+                        loadProjects();
+                        resolve();
+                    }, (error) => {
+                        console.error('❌ Error in Firebase real-time listener:', error);
+                        loadFromLocalStorage();
+                        reject(error);
+                    });
+            } catch (error) {
+                console.error('Error setting up Firebase listener:', error);
+                loadFromLocalStorage();
+                reject(error);
             }
-            
-            // Clear grid and reload
-            projectsGrid.innerHTML = '';
-            loadProjects();
-        } catch (error) {
-            console.error('Error loading from Firebase:', error);
-            loadFromLocalStorage();
-        }
+        });
     }
     
     // Fallback to localStorage
