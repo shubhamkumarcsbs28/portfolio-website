@@ -3,24 +3,24 @@
    ------------------------------------------------------------- */
 :root {
     /* Color Palette - Harmonious HSL */
-    --bg-dark: 232 28% 4%;            /* #07070b - Obsidian Black */
-    --bg-glass: 232 24% 9%;           /* #11121d - Card base */
-    --border-glass: 255 100% 100%;    /* Glass highlights opacity */
+    --bg-dark: 232 28% 4%;
+    --bg-glass: 232 24% 9%;
+    --border-glass: 255 100% 100%;
     
-    --primary: 245 82% 67%;           /* #6366f1 - Electric Indigo */
+    --primary: 245 82% 67%;
     --primary-glow: 245 82% 67% / 0.3;
     --primary-gradient: linear-gradient(135deg, hsl(245, 82%, 67%), hsl(272, 88%, 60%));
     
-    --accent: 161 93% 42%;            /* #10b981 - Electric Emerald */
+    --accent: 161 93% 42%;
     --accent-glow: 161 93% 42% / 0.3;
     --accent-gradient: linear-gradient(135deg, hsl(161, 93%, 42%), hsl(189, 94%, 43%));
     
-    --text-primary: 210 40% 98%;      /* Near White */
-    --text-muted: 215 16% 70%;        /* Cool Muted Slate */
-    --text-dim: 215 13% 48%;          /* Dark Muted Gray */
+    --text-primary: 210 40% 98%;
+    --text-muted: 215 16% 70%;
+    --text-dim: 215 13% 48%;
     
-    --error: 354 70% 48%;             /* Highly professional ruby-crimson */
-    --success: 142 71% 45%;           /* Vibrant Forest Green */
+    --error: 354 70% 48%;
+    --success: 142 71% 45%;
     
     /* Layout Constants */
     --border-radius-sm: 8px;
@@ -134,7 +134,7 @@ img {
     border-radius: var(--border-radius-sm);
     cursor: pointer;
     transition: var(--transition-smooth);
-    min-height: 48px; /* Tap Target Standard */
+    min-height: 48px;
     min-width: 130px;
     border: none;
     position: relative;
@@ -235,7 +235,6 @@ img {
     border-bottom: 1px solid transparent;
 }
 
-/* Shrink & blur navbar on scroll */
 .navbar.scrolled {
     height: 70px;
     background: hsla(var(--bg-glass) / 0.7);
@@ -482,15 +481,6 @@ img {
     z-index: 5;
 }
 
-.hero-image {
-    width: 100%;
-    border-radius: var(--border-radius-lg);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    border: 1px solid hsla(var(--border-glass) / 0.05);
-    filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.3));
-    transition: var(--transition-smooth);
-}
-
 .avatar-container:hover .hero-image {
     transform: translateY(-8px) rotate(1deg) scale(1.05);
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px hsla(var(--primary) / 0.3);
@@ -583,19 +573,6 @@ img {
     border-right: 1px solid hsla(var(--border-glass) / 0.15);
     border-bottom: 1px solid hsla(var(--border-glass) / 0.15);
     z-index: 1;
-}
-
-/* Tooltip message variations */
-.avatar-tooltip.message-intro .tooltip-text {
-    color: hsl(var(--text-primary));
-}
-
-.avatar-tooltip.message-skills .tooltip-header {
-    color: hsl(var(--accent));
-}
-
-.avatar-tooltip.message-contact .tooltip-header {
-    color: #f59e0b;
 }
 
 /* Responsive adjustments */
@@ -876,7 +853,7 @@ img {
 }
 
 .other-color {
-    color: #f59e0b; /* Warm Gold */
+    color: #f59e0b;
     box-shadow: 0 0 15px rgba(245, 158, 11 / 0.1);
 }
 
@@ -892,7 +869,7 @@ img {
 }
 
 /* -------------------------------------------------------------
-   4. PROJECTS SECTION (GRID / FILTERS / DYNAMIC CARDS)
+   4. PROJECTS SECTION (GRID / FILTERS)
    ------------------------------------------------------------- */
 .projects-filter {
     display: flex;
@@ -1023,296 +1000,6 @@ img {
     border-top: 1px solid hsla(var(--border-glass) / 0.05);
     padding-top: 24px;
 }
-
-/* Delete Project Button */
-.delete-project-btn {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: rgba(239, 68, 68, 0.85);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    transition: var(--transition-fast);
-    z-index: 15;
-    backdrop-filter: blur(8px);
-}
-
-.delete-project-btn:hover {
-    background: #ef4444;
-    transform: scale(1.15);
-    box-shadow: 0 6px 24px rgba(239, 68, 68, 0.6);
-}
-
-.delete-project-btn:active {
-    transform: scale(0.95);
-}
-
-/* -------------------------------------------------------------
-   SPECIAL INTERACTIVE CSS GRAPHICS INSIDE CARDS
-   ------------------------------------------------------------- */
-.custom-card-visual {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    font-family: 'Outfit', sans-serif;
-    padding: 16px;
-    background: radial-gradient(circle at center, #1b1e32, #0d0f1a);
-    user-select: none;
-}
-
-/* 1. Fuelbox Lunch custom visualization */
-.custom-visual-canteen {
-    justify-content: space-between;
-}
-
-.canteen-mock-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    padding-bottom: 8px;
-}
-
-.canteen-logo {
-    font-size: 12px;
-    font-weight: 800;
-    color: #10b981;
-}
-
-.canteen-wallet {
-    font-size: 10px;
-    font-weight: 600;
-    background: rgba(16, 185, 129, 0.15);
-    color: #10b981;
-    padding: 3px 8px;
-    border-radius: 20px;
-    border: 1px solid rgba(16, 185, 129, 0.25);
-}
-
-.canteen-mock-main {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.canteen-mock-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 8px;
-    border-radius: 8px;
-}
-
-.salad-bg {
-    font-size: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 4px;
-    border-radius: 6px;
-}
-
-.item-name {
-    font-size: 11px;
-    font-weight: 600;
-    flex-grow: 1;
-}
-
-.item-stars {
-    font-size: 8px;
-    color: #f59e0b;
-}
-
-.canteen-mock-summary {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-top: 4px;
-}
-
-.canteen-badge {
-    font-size: 9px;
-    color: hsl(var(--text-dim));
-    font-weight: 600;
-    text-transform: uppercase;
-}
-
-.progress-bar-mock {
-    width: 100%;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 2px;
-}
-
-.progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #10b981, #06b6d4);
-    border-radius: 2px;
-}
-
-/* 2. FestPredict match custom visualization */
-.custom-visual-predict {
-    justify-content: center;
-    gap: 14px;
-}
-
-.predict-mock-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    padding-bottom: 8px;
-}
-
-.match-title {
-    font-size: 10px;
-    font-weight: 600;
-    color: hsl(var(--text-muted));
-}
-
-.match-time {
-    font-size: 9px;
-    background: rgba(244, 63, 94, 0.08);
-    color: #f43f5e;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-weight: 800;
-}
-
-.predict-mock-body {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    align-items: center;
-}
-
-.team-score {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.team-name {
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.score-pill {
-    font-size: 13px;
-    font-weight: 800;
-    background: rgba(255, 255, 255, 0.06);
-    padding: 3px 8px;
-    border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.versus {
-    font-size: 10px;
-    color: hsl(var(--text-dim));
-}
-
-.predict-options-row {
-    display: flex;
-    gap: 8px;
-    width: 100%;
-}
-
-.mock-option {
-    flex: 1;
-    font-size: 9px;
-    font-weight: 600;
-    text-align: center;
-    padding: 6px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.mock-option.active {
-    background: rgba(99, 102, 241, 0.15);
-    border-color: #6366f1;
-    color: #818cf8;
-}
-
-/* 3. ApexFinance mock visualization */
-.custom-visual-finance {
-    justify-content: space-between;
-}
-
-.finance-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    padding-bottom: 8px;
-}
-
-.dash-title {
-    font-size: 12px;
-    font-weight: 800;
-    color: #6366f1;
-}
-
-.export-btn-mock {
-    font-size: 9px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-weight: 600;
-}
-
-.finance-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 10px;
-}
-
-.card-mini {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 8px;
-    border-radius: 8px;
-}
-
-.card-mini.shadow-glow {
-    border-color: rgba(99, 102, 241, 0.3);
-    box-shadow: 0 0 10px rgba(99, 102, 241, 0.1);
-}
-
-.card-head-mini {
-    font-size: 8px;
-    color: hsl(var(--text-dim));
-    font-weight: 500;
-}
-
-.card-val-mini {
-    font-size: 11px;
-    font-weight: 800;
-    margin: 2px 0;
-}
-
-.card-trend-mini {
-    font-size: 8px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-}
-
-.green-up { color: #10b981; }
-.red-down { color: #f43f5e; }
 
 /* -------------------------------------------------------------
    5. EXPERIENCE & EDUCATION TIMELINE (Sleek layout)
@@ -1521,7 +1208,7 @@ img {
     top: 0;
     left: 14px;
     transform: translateY(-50%);
-    background: #08080f; /* Match theme background to block line */
+    background: #08080f;
     padding: 0 8px;
     font-size: 12px;
     color: hsl(var(--primary));
@@ -1709,142 +1396,6 @@ img {
 .closing-desc {
     font-size: 14px;
     color: hsl(var(--text-muted));
-}
-
-/* -------------------------------------------------------------
-   INTERACTIVE LIVE PREVIEW POPUP MODAL
-   ------------------------------------------------------------- */
-.demo-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: var(--transition-smooth);
-}
-
-.demo-modal.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-.modal-backdrop {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
-}
-
-.modal-container {
-    position: relative;
-    width: 90%;
-    max-width: 600px;
-    background: hsla(var(--bg-glass) / 0.9);
-    border-color: hsla(var(--border-glass) / 0.12);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
-    z-index: 10;
-    overflow: hidden;
-    transform: translateY(40px);
-    transition: var(--transition-smooth);
-}
-
-.demo-modal.active .modal-container {
-    transform: translateY(0);
-}
-
-.modal-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: hsl(var(--text-primary));
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    transition: var(--transition-fast);
-    z-index: 20;
-}
-
-.modal-close:hover {
-    background: rgba(239, 68, 68, 0.2);
-    border-color: #ef4444;
-    color: #ef4444;
-    transform: rotate(90deg);
-}
-
-.modal-body {
-    padding: 48px;
-}
-
-/* Styling for inside modal interactive widgets */
-.modal-project-title {
-    font-size: 24px;
-    margin-bottom: 8px;
-}
-
-.modal-project-cat {
-    font-family: 'Outfit', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    color: hsl(var(--accent));
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 24px;
-    display: block;
-}
-
-.modal-widget-container {
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: var(--border-radius-sm);
-    padding: 24px;
-    margin-bottom: 24px;
-}
-
-.modal-widget-title {
-    font-size: 14px;
-    color: hsl(var(--text-muted));
-    font-weight: 600;
-    margin-bottom: 16px;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-}
-
-.modal-project-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding-top: 24px;
-}
-
-.modal-status-label {
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    color: hsl(var(--text-dim));
-    font-weight: 500;
-}
-
-.modal-status-label strong {
-    color: hsl(var(--accent));
 }
 
 /* -------------------------------------------------------------
@@ -2155,6 +1706,37 @@ img {
     background: hsl(var(--primary));
 }
 
+/* Delete Project Button */
+.delete-project-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.85);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: var(--transition-fast);
+    z-index: 15;
+    backdrop-filter: blur(8px);
+}
+
+.delete-project-btn:hover {
+    background: #ef4444;
+    transform: scale(1.15);
+    box-shadow: 0 6px 24px rgba(239, 68, 68, 0.6);
+}
+
+.delete-project-btn:active {
+    transform: scale(0.95);
+}
+
 /* -------------------------------------------------------------
    SCROLL TO TOP BUTTON & FOOTER
    ------------------------------------------------------------- */
@@ -2238,13 +1820,6 @@ img {
 .scroll-reveal.revealed {
     opacity: 1;
     transform: translateY(0);
-}
-
-/* Project deletion animation */
-.project-card.deleting {
-    opacity: 0 !important;
-    transform: scale(0.9) translateY(20px) !important;
-    transition: all 0.4s ease !important;
 }
 
 /* -------------------------------------------------------------
@@ -2357,11 +1932,11 @@ img {
         overflow-x: auto;
         padding-bottom: 8px;
         -webkit-overflow-scrolling: touch;
-        scrollbar-width: none; /* Hide scrollbar for premium clean UI */
+        scrollbar-width: none;
     }
     
     .skills-tabs::-webkit-scrollbar {
-        display: none; /* Hide scrollbar for Chrome/Safari */
+        display: none;
     }
     
     .tab-btn {
@@ -2426,7 +2001,7 @@ img {
     }
     
     .floating-badge {
-        display: none; /* Hide floating badges on extra small widths for cleanliness */
+        display: none;
     }
     
     .visual-wrapper {
